@@ -360,35 +360,35 @@
     "type": "STRING"
   },
   {
-    "name": "20_DAY_SIMPLE_MOVING_AVERAGE",
+    "name": "S_20_DAY_SIMPLE_MOVING_AVERAGE",
     "type": "STRING"
   },
   {
-    "name": "50_DAY_SIMPLE_MOVING_AVERAGE",
+    "name": "S_50_DAY_SIMPLE_MOVING_AVERAGE",
     "type": "STRING"
   },
   {
-    "name": "200_DAY_SIMPLE_MOVING_AVERAGE",
+    "name": "S_200_DAY_SIMPLE_MOVING_AVERAGE",
     "type": "STRING"
   },
   {
-    "name": "50_DAY_HIGH",
+    "name": "S_50_DAY_HIGH",
     "type": "STRING"
   },
   {
-    "name": "50_DAY_LOW",
+    "name": "S_50_DAY_LOW",
     "type": "STRING"
   },
   {
-    "name": "52_WEEK_HIGH",
+    "name": "S_52_WEEK_HIGH",
     "type": "STRING"
   },
   {
-    "name": "52_WEEK_LOW",
+    "name": "S_52_WEEK_LOW",
     "type": "STRING"
   },
   {
-    "name": "52_WEEK_RANGE",
+    "name": "S_52_WEEK_RANGE",
     "type": "STRING"
   },
   {
@@ -609,6 +609,6 @@
   },
   {
     "name": "DOWNLOAD_DATE",
-    "type": "DATE"
+    "type": " "
   }
 ]

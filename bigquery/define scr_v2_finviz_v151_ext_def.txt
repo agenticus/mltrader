@@ -1,0 +1,15 @@
+cat << 'EOF' > scr_v2_finviz_v151_ext_def.json
+{
+  "sourceFormat": "CSV",
+  "sourceUris": [
+    "gs://prod-stock-screener-2609/prod-stock-screener-2609/daily_raw/*"
+  ],
+  "csvOptions": {
+    "skipLeadingRows": 1
+  },
+  "hivePartitioningOptions": {
+    "mode": "AUTO",
+    "sourceUriPrefix": "gs://prod-stock-screener-2609/prod-stock-screener-2609/daily_raw/"
+  }
+}
+EOF
