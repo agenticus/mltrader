@@ -1,11 +1,7 @@
-#Define log_recorder() function
-from datetime import datetime, timedelta
-def log_recorder(message):
-    t = datetime.now() - timedelta(hours=5)
-    print(f"{t}: {message}")
-log_recorder("Screener downloader started execution.")
+print("Screener downloader started execution.")
 
 #Import packages
+from datetime import datetime, timedelta
 from email.message import EmailMessage
 import google.auth
 from google.cloud import storage
@@ -13,6 +9,10 @@ from google.cloud import secretmanager
 from google.cloud import parametermanager_v1
 import requests
 import smtplib
+
+#Log recorder
+def log_recorder(message):
+    print(message)
 
 #Get project secrets
 def get_secret(project_id, secret_id, version_id="latest"):
@@ -52,7 +52,7 @@ def get_parameter(project_id, parameter_id, version_id="unique", location="globa
     response = client.get_parameter_version(request=request)
     return response.payload.data.decode("UTF-8")
 
-def download_screener(project_id, bucket_name, daily_blob_name, view, token):
+def download_screener(project_id, bucket_name, daily_blob_name, asset_type, view, token):
     """
     Downloads the stock screener data from the Finviz Elite API and uploads it to a Google Cloud Storage (GCS) bucket in text/csv format.
 
@@ -68,7 +68,7 @@ def download_screener(project_id, bucket_name, daily_blob_name, view, token):
     """
     view = get_parameter(project_id, view)
     token = get_secret(project_id, token)
-    url = "https://elite.finviz.com/export/screener?" + view + "&auth=" + token
+    url = "https://elite.finviz.com/export/screener?type=" + asset_type + "&" + view + "&auth=" + token
     response = requests.get(url)
 
     # Initialize GCS client
@@ -127,23 +127,27 @@ def main():
         log_recorder(f"Retrieved GCS bucket name: {gcs_bucket_name}")
 
         #Get daily blob path
-        adjusted_time = datetime.now() - timedelta(hours=5)
-        today_date_str = adjusted_time.strftime("%Y-%m-%d/%H-%M-%S")
-        gcs_daily_blob = gcs_bucket_name + "/daily_raw/DOWNLOAD_DATE=" + today_date_str + ".csv"
 
-        #Hardocoded variables
+
+        #Hardcoded variables
+        l_asset_type = ['stocks','etf']
         view = "v2_finviz_view"
         token = "v2_finviz_api_token"
 
-        log_recorder("Downloading CSV...")
-        download_screener(
-            bucket_name=gcs_bucket_name,
-            daily_blob_name=gcs_daily_blob,
-            project_id=project_id,
-            view=view,
-            token=token
-        )
-        log_recorder("Download was successful...")
+        for asset in l_asset_type:
+            log_recorder(f"Downloading {asset} CSV ...")
+            adjusted_time = datetime.now() - timedelta(hours=5)
+            today_date_str = adjusted_time.strftime("%Y-%m-%d/%H-%M-%S")
+            gcs_daily_blob = gcs_bucket_name + "/daily_raw/DOWNLOAD_DATE=" + today_date_str + "_" + asset +  ".csv"
+            download_screener(
+                bucket_name=gcs_bucket_name,
+                daily_blob_name=gcs_daily_blob,
+                project_id=project_id,
+                asset_type=asset,
+                view=view,
+                token=token
+            )
+            log_recorder(f"Download of {asset} CSV was successful...")
     except Exception as e:
         log_recorder(f"Script failed: {e}")
         try:
